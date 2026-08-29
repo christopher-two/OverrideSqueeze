@@ -11,6 +11,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +26,14 @@ fun OptimizeScreen(
     onNavigate: (NavKey) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(viewModel) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                OptimizeEffect.NavigateToResult -> onNavigate(Result)
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -55,7 +64,9 @@ fun OptimizeScreen(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Button(
-                    onClick = viewModel::optimize,
+                    onClick = {
+                        viewModel.onIntent(OptimizeIntent.StartClicked)
+                    },
                     enabled = !uiState.isOptimizing,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -76,7 +87,11 @@ fun OptimizeScreen(
                     Text("Optimization complete", style = MaterialTheme.typography.titleMedium)
                     Text("${result.filesOptimized} files optimized")
                     Text("${result.spaceRecoveredMb} MB recovered")
-                    Button(onClick = { onNavigate(Result) }) {
+                    Button(
+                        onClick = {
+                            viewModel.onIntent(OptimizeIntent.ViewResultClicked)
+                        },
+                    ) {
                         Text("View full result")
                     }
                 }

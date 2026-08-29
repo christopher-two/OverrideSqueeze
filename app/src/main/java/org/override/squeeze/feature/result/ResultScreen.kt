@@ -10,6 +10,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -24,6 +25,14 @@ fun ResultScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val result = uiState.lastResult
+
+    LaunchedEffect(viewModel) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                ResultEffect.NavigateToOptimize -> onNavigate(Optimize)
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -47,7 +56,11 @@ fun ResultScreen(
                 ) {
                     Text("No optimization yet", style = MaterialTheme.typography.titleLarge)
                     Text("Run your first optimization to see the result here.")
-                    Button(onClick = { onNavigate(Optimize) }) {
+                    Button(
+                        onClick = {
+                            viewModel.onIntent(ResultIntent.GoToOptimizeClicked)
+                        },
+                    ) {
                         Text("Go to Optimize")
                     }
                 }

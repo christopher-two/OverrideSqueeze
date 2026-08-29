@@ -9,10 +9,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -28,6 +29,16 @@ fun HomeScreen(
     onNavigate: (NavKey) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(viewModel) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                HomeEffect.NavigateToOptimize -> onNavigate(Optimize)
+                HomeEffect.NavigateToResult -> onNavigate(Result)
+                HomeEffect.NavigateToSettings -> onNavigate(Settings)
+            }
+        }
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
@@ -61,7 +72,7 @@ fun HomeScreen(
                 title = "Optimize now",
                 description = "Find and remove unnecessary weight from your workspace.",
                 actionLabel = "Start",
-                onClick = { onNavigate(Optimize) },
+                onClick = { viewModel.onIntent(HomeIntent.OptimizeClicked) },
             )
         }
         item {
@@ -69,7 +80,7 @@ fun HomeScreen(
                 title = "Review results",
                 description = "See the latest optimization summary and recovered space.",
                 actionLabel = "View",
-                onClick = { onNavigate(Result) },
+                onClick = { viewModel.onIntent(HomeIntent.ResultClicked) },
             )
         }
         item {
@@ -77,7 +88,7 @@ fun HomeScreen(
                 title = "Configure settings",
                 description = "Choose how automatic optimization should behave.",
                 actionLabel = "Open",
-                onClick = { onNavigate(Settings) },
+                onClick = { viewModel.onIntent(HomeIntent.SettingsClicked) },
             )
         }
     }

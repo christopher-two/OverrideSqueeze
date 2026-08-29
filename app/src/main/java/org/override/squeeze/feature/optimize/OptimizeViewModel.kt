@@ -2,27 +2,38 @@ package org.override.squeeze.feature.optimize
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.override.squeeze.core.domain.SqueezeRepository
-import org.override.squeeze.core.domain.model.OptimizationResult
-
-data class OptimizeUiState(
-    val isOptimizing: Boolean = false,
-    val result: OptimizationResult? = null,
-    val errorMessage: String? = null,
-)
 
 class OptimizeViewModel(
     private val repository: SqueezeRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(OptimizeUiState())
-    val uiState = _uiState.asStateFlow()
+    val uiState: StateFlow<OptimizeUiState> = _uiState.asStateFlow()
 
-    fun optimize() {
+    private val effectChannel = Channel<OptimizeEffect>(Channel.BUFFERED)
+    val effects: Flow<OptimizeEffect> = effectChannel.receiveAsFlow()
+
+    fun onIntent(intent: OptimizeIntent) {
+        when (intent) {
+            OptimizeIntent.StartClicked -> startOptimization()
+            OptimizeIntent.ViewResultClicked -> {
+                if (_uiState.value.result != null) {
+                    effectChannel.trySend(OptimizeEffect.NavigateToResult)
+                }
+            }
+        }
+    }
+
+    private fun startOptimization() {
         if (_uiState.value.isOptimizing) return
 
         viewModelScope.launch {

@@ -9,11 +9,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.override.squeeze.core.domain.SqueezeRepository
 
-data class SettingsUiState(
-    val autoOptimize: Boolean = true,
-    val includeDownloads: Boolean = false,
-)
-
 class SettingsViewModel(
     private val repository: SqueezeRepository,
 ) : ViewModel() {
@@ -31,11 +26,19 @@ class SettingsViewModel(
             initialValue = SettingsUiState(),
         )
 
-    fun setAutoOptimize(enabled: Boolean) {
-        viewModelScope.launch { repository.setAutoOptimize(enabled) }
-    }
+    fun onIntent(intent: SettingsIntent) {
+        when (intent) {
+            is SettingsIntent.AutoOptimizeChanged -> {
+                viewModelScope.launch {
+                    repository.setAutoOptimize(intent.enabled)
+                }
+            }
 
-    fun setIncludeDownloads(enabled: Boolean) {
-        viewModelScope.launch { repository.setIncludeDownloads(enabled) }
+            is SettingsIntent.IncludeDownloadsChanged -> {
+                viewModelScope.launch {
+                    repository.setIncludeDownloads(intent.enabled)
+                }
+            }
+        }
     }
 }

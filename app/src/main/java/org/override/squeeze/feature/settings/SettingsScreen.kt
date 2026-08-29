@@ -38,13 +38,17 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             title = "Automatic optimization",
             description = "Allow cleanup runs to be scheduled automatically.",
             checked = uiState.autoOptimize,
-            onCheckedChange = viewModel::setAutoOptimize,
+            onCheckedChange = { enabled ->
+                viewModel.onIntent(SettingsIntent.AutoOptimizeChanged(enabled))
+            },
         )
         SettingRow(
             title = "Include downloads",
             description = "Include the downloads folder in optimization scans.",
             checked = uiState.includeDownloads,
-            onCheckedChange = viewModel::setIncludeDownloads,
+            onCheckedChange = { enabled ->
+                viewModel.onIntent(SettingsIntent.IncludeDownloadsChanged(enabled))
+            },
         )
     }
 }
