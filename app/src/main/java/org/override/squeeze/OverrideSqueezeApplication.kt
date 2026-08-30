@@ -3,14 +3,14 @@ package org.override.squeeze
 import android.app.Application
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
-import org.override.squeeze.di.appModule
+import org.override.squeeze.di.appModules
 
 class OverrideSqueezeApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         startKoin {
             androidContext(this@OverrideSqueezeApplication)
-            modules(appModule)
+            modules(appModules)
         }
     }
 }
