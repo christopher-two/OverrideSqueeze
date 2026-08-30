@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
 package org.override.squeeze
 
 import kotlinx.coroutines.Dispatchers

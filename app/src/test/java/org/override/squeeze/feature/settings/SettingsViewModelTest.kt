@@ -1,17 +1,20 @@
-package org.override.squeeze.feature.settings
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
+package org.override.squeeze.feature.settings.presentation
 
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.backgroundScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.override.squeeze.FakeSqueezeRepository
 import org.override.squeeze.MainDispatcherRule
-import org.override.squeeze.core.domain.model.AppSettings
+import org.override.squeeze.feature.settings.domain.model.AppSettings
+import org.override.squeeze.feature.settings.domain.usecase.ObserveSettings
+import org.override.squeeze.feature.settings.domain.usecase.UpdateSettings
 
 class SettingsViewModelTest {
 
@@ -20,13 +23,16 @@ class SettingsViewModelTest {
 
     @Test
     fun mapsSettingsToUiState() = runTest {
-        val viewModel = SettingsViewModel(
-            FakeSqueezeRepository(
-                initialSettings = AppSettings(
-                    autoOptimize = false,
-                    includeDownloads = true,
-                ),
+        val repository = FakeSqueezeRepository(
+            initialSettings = AppSettings(
+                autoOptimize = false,
+                includeDownloads = true,
             ),
+        )
+        val viewModel = SettingsViewModel(
+            observeSettings = ObserveSettings(repository),
+            updateSettings = UpdateSettings(repository),
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.uiState.collect { }
@@ -43,7 +49,11 @@ class SettingsViewModelTest {
     @Test
     fun settingIntentsArePersisted(): Unit = runTest {
         val repository = FakeSqueezeRepository()
-        val viewModel = SettingsViewModel(repository)
+        val viewModel = SettingsViewModel(
+            observeSettings = ObserveSettings(repository),
+            updateSettings = UpdateSettings(repository),
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.uiState.collect { }
         }

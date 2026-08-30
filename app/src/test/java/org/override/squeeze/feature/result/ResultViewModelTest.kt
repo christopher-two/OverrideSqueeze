@@ -1,4 +1,6 @@
-package org.override.squeeze.feature.result
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
+package org.override.squeeze.feature.result.presentation
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
@@ -11,8 +13,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.override.squeeze.FakeSqueezeRepository
 import org.override.squeeze.MainDispatcherRule
-import org.override.squeeze.core.domain.model.OptimizationResult
-import org.override.squeeze.core.domain.model.OptimizationSummary
+import org.override.squeeze.feature.optimize.domain.model.OptimizationResult
+import org.override.squeeze.feature.optimize.domain.model.OptimizationSummary
+import org.override.squeeze.feature.optimize.domain.usecase.ObserveOptimizationSummary
 
 class ResultViewModelTest {
 
@@ -27,10 +30,12 @@ class ResultViewModelTest {
             durationSeconds = 4,
         )
         val viewModel = ResultViewModel(
-            FakeSqueezeRepository(
-                initialSummary = OptimizationSummary(
-                    totalRuns = 2,
-                    lastResult = result,
+            ObserveOptimizationSummary(
+                FakeSqueezeRepository(
+                    initialSummary = OptimizationSummary(
+                        totalRuns = 2,
+                        lastResult = result,
+                    ),
                 ),
             ),
         )
@@ -45,7 +50,7 @@ class ResultViewModelTest {
 
     @Test
     fun navigationIntentEmitsEffect() = runTest {
-        val viewModel = ResultViewModel(FakeSqueezeRepository())
+        val viewModel = ResultViewModel(ObserveOptimizationSummary(FakeSqueezeRepository()))
         val effect = async { viewModel.effects.first() }
 
         viewModel.onIntent(ResultIntent.GoToOptimizeClicked)

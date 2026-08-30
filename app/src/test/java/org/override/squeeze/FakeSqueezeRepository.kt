@@ -4,15 +4,16 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.override.squeeze.core.domain.SqueezeRepository
-import org.override.squeeze.core.domain.model.AppSettings
-import org.override.squeeze.core.domain.model.OptimizationResult
-import org.override.squeeze.core.domain.model.OptimizationSummary
+import org.override.squeeze.feature.optimize.domain.OptimizationRepository
+import org.override.squeeze.feature.optimize.domain.model.OptimizationResult
+import org.override.squeeze.feature.optimize.domain.model.OptimizationSummary
+import org.override.squeeze.feature.settings.domain.SettingsRepository
+import org.override.squeeze.feature.settings.domain.model.AppSettings
 
 class FakeSqueezeRepository(
     initialSummary: OptimizationSummary = OptimizationSummary(),
     initialSettings: AppSettings = AppSettings(),
-) : SqueezeRepository {
+) : OptimizationRepository, SettingsRepository {
 
     private val summary = MutableStateFlow(initialSummary)
     private val settings = MutableStateFlow(initialSettings)
@@ -33,7 +34,7 @@ class FakeSqueezeRepository(
 
     override fun observeSettings(): Flow<AppSettings> = settings.asStateFlow()
 
-    override suspend fun runOptimization(): OptimizationResult {
+    override suspend fun runOptimization(includeDownloads: Boolean): OptimizationResult {
         optimizationCalls += 1
         optimizationGate?.await()
         optimizationError?.let { throw it }

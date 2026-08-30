@@ -1,8 +1,12 @@
-package org.override.squeeze.feature.optimize
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
+package org.override.squeeze.feature.optimize.presentation
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -12,7 +16,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.override.squeeze.FakeSqueezeRepository
 import org.override.squeeze.MainDispatcherRule
-import org.override.squeeze.core.domain.model.OptimizationResult
+import org.override.squeeze.feature.optimize.domain.model.OptimizationResult
+import org.override.squeeze.feature.optimize.domain.usecase.RunOptimization
 
 class OptimizeViewModelTest {
 
@@ -29,7 +34,10 @@ class OptimizeViewModelTest {
         val repository = FakeSqueezeRepository().apply {
             optimizationResult = result
         }
-        val viewModel = OptimizeViewModel(repository)
+        val viewModel = OptimizeViewModel(
+            runOptimization = RunOptimization(repository, repository),
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
 
         viewModel.onIntent(OptimizeIntent.StartClicked)
         advanceUntilIdle()
@@ -50,7 +58,10 @@ class OptimizeViewModelTest {
         val repository = FakeSqueezeRepository().apply {
             optimizationGate = gate
         }
-        val viewModel = OptimizeViewModel(repository)
+        val viewModel = OptimizeViewModel(
+            runOptimization = RunOptimization(repository, repository),
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
 
         viewModel.onIntent(OptimizeIntent.StartClicked)
         advanceUntilIdle()
@@ -70,7 +81,10 @@ class OptimizeViewModelTest {
         val repository = FakeSqueezeRepository().apply {
             optimizationError = IllegalStateException("Unable to optimize")
         }
-        val viewModel = OptimizeViewModel(repository)
+        val viewModel = OptimizeViewModel(
+            runOptimization = RunOptimization(repository, repository),
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
 
         viewModel.onIntent(OptimizeIntent.StartClicked)
         advanceUntilIdle()
@@ -81,7 +95,10 @@ class OptimizeViewModelTest {
 
     @Test
     fun viewResultIntentEmitsEffectWhenResultExists() = runTest {
-        val viewModel = OptimizeViewModel(FakeSqueezeRepository())
+        val viewModel = OptimizeViewModel(
+            runOptimization = RunOptimization(FakeSqueezeRepository(), FakeSqueezeRepository()),
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
         viewModel.onIntent(OptimizeIntent.StartClicked)
         advanceUntilIdle()
         val effect = async { viewModel.effects.first() }
@@ -89,5 +106,23 @@ class OptimizeViewModelTest {
         viewModel.onIntent(OptimizeIntent.ViewResultClicked)
 
         assertEquals(OptimizeEffect.NavigateToResult, effect.await())
+    }
+
+    @Test
+    fun cancellationIsNotExposedAsAnOptimizationFailure() = runTest {
+        val repository = FakeSqueezeRepository().apply {
+            optimizationError = CancellationException("cancelled")
+        }
+        val viewModel = OptimizeViewModel(
+            runOptimization = RunOptimization(repository, repository),
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
+
+        viewModel.onIntent(OptimizeIntent.StartClicked)
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.isOptimizing)
+        assertFalse(viewModel.uiState.value.hasError)
+        assertEquals(null, viewModel.uiState.value.errorMessage)
     }
 }

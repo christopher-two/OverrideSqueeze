@@ -1,3 +1,60 @@
 <resources>
     <string name="app_name">OverrideSqueeze</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_optimize">Optimize</string>
+    <string name="nav_result">Result</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="home_welcome_title">Welcome to OverrideSqueeze</string>
+    <string name="home_welcome_subtitle">Keep your workspace lean and ready.</string>
+    <string name="home_workspace_health">Workspace health</string>
+    <string name="home_runs">Runs</string>
+    <string name="home_files">Files</string>
+    <string name="home_recovered">Recovered</string>
+    <string name="home_recovered_value">%1$d MB</string>
+    <string name="home_quick_actions">Quick actions</string>
+    <string name="home_optimize_title">Optimize now</string>
+    <string name="home_optimize_description">Find and remove unnecessary weight from your workspace.</string>
+    <string name="home_optimize_action">Start</string>
+    <string name="home_result_title">Review results</string>
+    <string name="home_result_description">See the latest optimization summary and recovered space.</string>
+    <string name="home_result_action">View</string>
+    <string name="home_settings_title">Configure settings</string>
+    <string name="home_settings_description">Choose how automatic optimization should behave.</string>
+    <string name="home_settings_action">Open</string>
+
+    <string name="optimize_title">Optimize</string>
+    <string name="optimize_subtitle">Run a lightweight cleanup pass over your workspace.</string>
+    <string name="optimize_ready_title">Ready when you are</string>
+    <string name="optimize_ready_description">The demo repository reports a deterministic result so the flow is ready for a real data source.</string>
+    <string name="optimize_start_action">Start optimization</string>
+    <string name="optimize_in_progress">Optimization in progress</string>
+    <string name="optimize_complete_title">Optimization complete</string>
+    <string name="optimize_files_optimized">%1$d files optimized</string>
+    <string name="optimize_space_recovered">%1$d MB recovered</string>
+    <string name="optimize_view_result_action">View full result</string>
+    <string name="optimize_failed">Optimization failed</string>
+
+    <string name="result_title">Result</string>
+    <string name="result_subtitle">A clear snapshot of your latest optimization run.</string>
+    <string name="result_empty_title">No optimization yet</string>
+    <string name="result_loading">Loading optimization results</string>
+    <string name="result_empty_description">Run your first optimization to see the result here.</string>
+    <string name="result_go_to_optimize_action">Go to Optimize</string>
+    <string name="result_latest_title">Latest run</string>
+    <string name="result_files_optimized_label">Files optimized</string>
+    <string name="result_space_recovered_label">Space recovered</string>
+    <string name="result_space_recovered_value">%1$d MB</string>
+    <string name="result_duration_label">Duration</string>
+    <string name="result_duration_value">%1$d seconds</string>
+    <string name="result_total_runs">Total runs: %1$d</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Tune the optimization workflow to your needs.</string>
+    <string name="settings_auto_optimize_title">Automatic optimization</string>
+    <string name="settings_auto_optimize_description">Allow cleanup runs to be scheduled automatically.</string>
+    <string name="settings_include_downloads_title">Include downloads</string>
+    <string name="settings_include_downloads_description">Include the downloads folder in optimization scans.</string>
+    <string name="settings_save_failed">Could not save setting</string>
 </resources>

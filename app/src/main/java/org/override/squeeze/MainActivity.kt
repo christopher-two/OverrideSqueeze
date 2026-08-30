@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import org.override.squeeze.core.navigation.SqueezeApp
-import org.override.squeeze.ui.theme.OverrideSqueezeTheme
+import org.override.squeeze.feature.navigation.SqueezeApp
+import org.override.squeeze.core.ui.theme.OverrideSqueezeTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -14,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             OverrideSqueezeTheme {
-                SqueezeApp()
+                SqueezeApp(onExit = ::finish)
             }
         }
     }

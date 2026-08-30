@@ -1,4 +1,6 @@
-package org.override.squeeze.feature.home
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
+package org.override.squeeze.feature.home.presentation
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
@@ -11,8 +13,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.override.squeeze.FakeSqueezeRepository
 import org.override.squeeze.MainDispatcherRule
-import org.override.squeeze.core.domain.model.OptimizationResult
-import org.override.squeeze.core.domain.model.OptimizationSummary
+import org.override.squeeze.feature.optimize.domain.model.OptimizationResult
+import org.override.squeeze.feature.optimize.domain.model.OptimizationSummary
+import org.override.squeeze.feature.optimize.domain.usecase.ObserveOptimizationSummary
 
 class HomeViewModelTest {
 
@@ -31,7 +34,7 @@ class HomeViewModelTest {
                 ),
             ),
         )
-        val viewModel = HomeViewModel(repository)
+        val viewModel = HomeViewModel(ObserveOptimizationSummary(repository))
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.uiState.collect { }
         }
@@ -50,7 +53,7 @@ class HomeViewModelTest {
 
     @Test
     fun navigationIntentEmitsEffect() = runTest {
-        val viewModel = HomeViewModel(FakeSqueezeRepository())
+        val viewModel = HomeViewModel(ObserveOptimizationSummary(FakeSqueezeRepository()))
         val effect = async { viewModel.effects.first() }
 
         viewModel.onIntent(HomeIntent.SettingsClicked)
