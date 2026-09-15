@@ -9,7 +9,7 @@ import org.override.squeeze.feature.settings.presentation.SettingsViewModel
 
 val presentationModule = module {
     viewModel { HomeViewModel(get()) }
-    viewModel { OptimizeViewModel(get(), get()) }
-    viewModel { ResultViewModel(get()) }
+    viewModel { OptimizeViewModel(get(), get(), get(), get()) }
+    viewModel { ResultViewModel(get(), get()) }
     viewModel { SettingsViewModel(get(), get(), get()) }
 }

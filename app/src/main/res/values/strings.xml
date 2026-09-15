@@ -29,12 +29,23 @@
     <string name="optimize_ready_title">Ready when you are</string>
     <string name="optimize_ready_description">The demo repository reports a deterministic result so the flow is ready for a real data source.</string>
     <string name="optimize_start_action">Start optimization</string>
+    <string name="optimize_pick_action">Choose images</string>
+    <string name="optimize_pick_hint">Select one or more images. Originals stay untouched.</string>
     <string name="optimize_in_progress">Optimization in progress</string>
     <string name="optimize_complete_title">Optimization complete</string>
     <string name="optimize_files_optimized">%1$d files optimized</string>
     <string name="optimize_space_recovered">%1$d MB recovered</string>
     <string name="optimize_view_result_action">View full result</string>
     <string name="optimize_failed">Optimization failed</string>
+    <string name="optimize_result_title">Images optimized</string>
+    <string name="optimize_result_subtitle">%1$d new copies are ready to review</string>
+    <string name="optimize_comparison_title">Before and after</string>
+    <string name="optimize_before_label">Before</string>
+    <string name="optimize_after_label">After</string>
+    <string name="optimize_saved_label">Saved</string>
+    <string name="optimize_dimensions_value">%1$d x %2$d px</string>
+    <string name="optimize_metadata_removed">Metadata removed</string>
+    <string name="optimize_preview_description">Optimized preview of %1$s</string>
 
     <string name="result_title">Result</string>
     <string name="result_subtitle">A clear snapshot of your latest optimization run.</string>
@@ -49,6 +60,7 @@
     <string name="result_duration_label">Duration</string>
     <string name="result_duration_value">%1$d seconds</string>
     <string name="result_total_runs">Total runs: %1$d</string>
+    <string name="result_image_batch">Latest image batch: %1$d images</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Tune the optimization workflow to your needs.</string>

@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -89,6 +91,14 @@ fun ResultScreen(
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    uiState.latestBatch?.let { batch ->
+                        Text(stringResource(R.string.result_image_batch, batch.images.size))
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(AppDimensions.compactItem)) {
+                            items(batch.images) { image ->
+                                Text(image.originalName, style = MaterialTheme.typography.labelMedium)
+                            }
+                        }
+                    }
                 }
             }
         }

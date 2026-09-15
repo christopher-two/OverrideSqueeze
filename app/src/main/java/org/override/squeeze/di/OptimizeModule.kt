@@ -1,6 +1,7 @@
 package org.override.squeeze.di
 
 import android.os.Environment
+import java.io.File
 import org.koin.dsl.module
 import org.override.squeeze.feature.optimize.data.FileOptimizationEngine
 import org.override.squeeze.feature.optimize.data.RoomOptimizationRepository
