@@ -25,19 +25,22 @@ class RoomOptimizationRepository(
 
     override suspend fun runOptimization(includeDownloads: Boolean): OptimizationResult {
         val result = optimizationEngine.run(includeDownloads)
-        optimizationRunDao.insert(
-            OptimizationRunEntity(
-                filesOptimized = result.filesOptimized,
-                spaceRecoveredMb = result.spaceRecoveredMb,
-                durationSeconds = result.durationSeconds,
-            )
-        )
+        recordResult(result)
         return result
     }
 
+    override suspend fun recordResult(result: OptimizationResult) {
+        optimizationRunDao.insert(result.toEntity())
+    }
 }
 
 private fun OptimizationRunEntity.toDomain() = OptimizationResult(
+    filesOptimized = filesOptimized,
+    spaceRecoveredMb = spaceRecoveredMb,
+    durationSeconds = durationSeconds,
+)
+
+private fun OptimizationResult.toEntity() = OptimizationRunEntity(
     filesOptimized = filesOptimized,
     spaceRecoveredMb = spaceRecoveredMb,
     durationSeconds = durationSeconds,

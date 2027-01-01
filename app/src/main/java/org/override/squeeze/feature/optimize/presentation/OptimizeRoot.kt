@@ -9,9 +9,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.PickVisualMediaRequest
 import org.koin.compose.viewmodel.koinViewModel
 import org.override.squeeze.core.navigation.AppNavigator
+import org.override.squeeze.core.navigation.IncomingImages
 
 @Composable
-fun OptimizeRoot(navigator: AppNavigator) {
+fun OptimizeRoot(
+    navigator: AppNavigator,
+    incomingImages: IncomingImages? = null,
+    onIncomingImagesConsumed: () -> Unit = {},
+) {
     val viewModel = koinViewModel<OptimizeViewModel>()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val imagePicker = rememberLauncherForActivityResult(
@@ -26,6 +31,12 @@ fun OptimizeRoot(navigator: AppNavigator) {
                 OptimizeEffect.NavigateToResult -> navigator.showResult()
             }
         }
+    }
+
+    LaunchedEffect(incomingImages?.requestId) {
+        val request = incomingImages ?: return@LaunchedEffect
+        viewModel.onIntent(OptimizeIntent.ImagesSelected(request.uris))
+        onIncomingImagesConsumed()
     }
 
     OptimizeScreen(

@@ -18,7 +18,7 @@ fun OverrideSqueezeTheme(
 ) {
     val dynamicThemeState = rememberDynamicMaterialThemeState(
         isDark = darkTheme,
-        style = PaletteStyle.TonalSpot,
+        style = PaletteStyle.Expressive,
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
         seedColor = SeedColor,
         contrastLevel = Contrast.Default.value,

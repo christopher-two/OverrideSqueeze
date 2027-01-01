@@ -2,6 +2,13 @@ package org.override.squeeze.feature.optimize.domain.model
 
 import kotlinx.serialization.Serializable
 
+object ImageMetadata {
+    const val GPS = "gps"
+    const val CAMERA = "camera"
+    const val CAPTURE_DATE = "capture_date"
+    const val EXIF = "exif"
+}
+
 @Serializable
 data class ImageOptimizationBatch(
     val completedAt: Long,

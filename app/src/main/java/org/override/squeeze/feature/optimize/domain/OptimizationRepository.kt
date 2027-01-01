@@ -8,4 +8,6 @@ interface OptimizationRepository {
     fun observeSummary(): Flow<OptimizationSummary>
 
     suspend fun runOptimization(includeDownloads: Boolean): OptimizationResult
+
+    suspend fun recordResult(result: OptimizationResult) = Unit
 }

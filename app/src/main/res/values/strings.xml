@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">OverrideSqueeze</string>
+    <string name="app_tagline">Compress without losing quality</string>
 
     <string name="nav_home">Home</string>
     <string name="nav_optimize">Optimize</string>
@@ -13,6 +14,7 @@
     <string name="home_files">Files</string>
     <string name="home_recovered">Recovered</string>
     <string name="home_recovered_value">%1$d MB</string>
+    <string name="space_under_one_mb">&lt;1 MB</string>
     <string name="home_quick_actions">Quick actions</string>
     <string name="home_optimize_title">Optimize now</string>
     <string name="home_optimize_description">Find and remove unnecessary weight from your workspace.</string>
@@ -23,22 +25,37 @@
     <string name="home_settings_title">Configure settings</string>
     <string name="home_settings_description">Choose how automatic optimization should behave.</string>
     <string name="home_settings_action">Open</string>
+    <string name="home_pipeline_title">Built for speed and quality</string>
+    <string name="home_pipeline_quality_title">Quality preserved</string>
+    <string name="home_pipeline_quality_description">Lossless WebP for graphics and high-quality encoding for photos.</string>
+    <string name="home_pipeline_speed_title">Parallel processing</string>
+    <string name="home_pipeline_speed_description">Up to four images are optimized at once on your device.</string>
+    <string name="home_pipeline_originals_title">Originals untouched</string>
+    <string name="home_pipeline_originals_description">Optimized copies are saved to Pictures/OverrideSqueeze.</string>
 
     <string name="optimize_title">Optimize</string>
-    <string name="optimize_subtitle">Run a lightweight cleanup pass over your workspace.</string>
+    <string name="optimize_subtitle">Compress images without visible quality loss.</string>
     <string name="optimize_ready_title">Ready when you are</string>
     <string name="optimize_ready_description">The demo repository reports a deterministic result so the flow is ready for a real data source.</string>
     <string name="optimize_start_action">Start optimization</string>
+    <string name="optimize_hero_title">Ready to compress</string>
+    <string name="optimize_hero_subtitle">Pick one or more images. Originals stay untouched and optimized copies land in your gallery.</string>
     <string name="optimize_pick_action">Choose images</string>
     <string name="optimize_pick_hint">Select one or more images. Originals stay untouched.</string>
+    <string name="optimize_quality_title">Quality first</string>
+    <string name="optimize_quality_description">Lossless WebP for graphics, quality 92 for photos.</string>
+    <string name="optimize_speed_title">Fast by design</string>
+    <string name="optimize_speed_description">Images are processed in parallel on device.</string>
+    <string name="optimize_originals_title">Safe by default</string>
+    <string name="optimize_originals_description">Metadata is removed and new copies are saved to your gallery.</string>
+    <string name="optimize_saved_percent">%1$d%% saved</string>
+    <string name="optimize_highlights_title">What you get</string>
     <string name="optimize_in_progress">Optimization in progress</string>
     <string name="optimize_complete_title">Optimization complete</string>
-    <string name="optimize_files_optimized">%1$d files optimized</string>
     <string name="optimize_space_recovered">%1$d MB recovered</string>
     <string name="optimize_view_result_action">View full result</string>
     <string name="optimize_failed">Optimization failed</string>
     <string name="optimize_result_title">Images optimized</string>
-    <string name="optimize_result_subtitle">%1$d new copies are ready to review</string>
     <string name="optimize_comparison_title">Before and after</string>
     <string name="optimize_before_label">Before</string>
     <string name="optimize_after_label">After</string>
@@ -61,6 +78,30 @@
     <string name="result_duration_value">%1$d seconds</string>
     <string name="result_total_runs">Total runs: %1$d</string>
     <string name="result_image_batch">Latest image batch: %1$d images</string>
+    <string name="result_select_image_title">Select an image</string>
+    <string name="result_select_image_description">Choose an image from the list to see its details and savings.</string>
+    <string name="result_back">Back</string>
+    <string name="result_share">Share</string>
+    <string name="share_optimized_title">Share optimized image</string>
+    <string name="shortcut_optimize_short">Optimize</string>
+    <string name="shortcut_optimize_long">Optimize images</string>
+    <string name="shortcut_result_short">Result</string>
+    <string name="shortcut_result_long">View latest result</string>
+    <string name="tile_optimize_label">Optimize</string>
+    <string name="tile_optimize_ready">Tap to clean files</string>
+    <string name="tile_optimize_running">Optimizing…</string>
+    <string name="tile_optimize_result">%1$d files · %2$d MB</string>
+    <string name="tile_optimize_failed">Could not optimize</string>
+    <string name="auto_optimize_channel_name">Automatic optimization</string>
+    <string name="widget_label">OverrideSqueeze</string>
+    <string name="widget_recovered">Recovered</string>
+    <string name="widget_open">Open</string>
+    <string name="nav_expand">Expand navigation</string>
+    <string name="nav_collapse">Collapse navigation</string>
+    <string name="nav_expanded">Expanded</string>
+    <string name="nav_collapsed">Collapsed</string>
+    <string name="drawer_footer_title">Local &amp; fast</string>
+    <string name="drawer_footer_description">Optimized on your device</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Tune the optimization workflow to your needs.</string>
@@ -69,4 +110,26 @@
     <string name="settings_include_downloads_title">Include downloads</string>
     <string name="settings_include_downloads_description">Include the downloads folder in optimization scans.</string>
     <string name="settings_save_failed">Could not save setting</string>
+    <string name="settings_on">On</string>
+    <string name="settings_off">Off</string>
+    <string name="settings_about_title">About the engine</string>
+    <string name="settings_about_description">Images are optimized locally without resizing. Graphics use lossless WebP; photos use quality 92 encoding, and heavy metadata is removed.</string>
+    <string name="metadata_gps">GPS</string>
+    <string name="metadata_camera">Camera details</string>
+    <string name="metadata_capture_date">Capture date</string>
+    <string name="metadata_exif">EXIF</string>
+    <string name="optimize_error_select_image">Select at least one image</string>
+    <string name="optimize_error_no_compatible">No compatible images could be processed</string>
+    <string name="optimize_error_read_original">Could not read original image</string>
+    <string name="optimize_error_create_output">Could not create output image</string>
+    <string name="optimize_error_open_output">Could not open output image</string>
+    <string name="widget_recovered_value">%1$d MB</string>
+    <plurals name="optimize_files_optimized">
+        <item quantity="one">%1$d file optimized</item>
+        <item quantity="other">%1$d files optimized</item>
+    </plurals>
+    <plurals name="optimize_result_subtitle">
+        <item quantity="one">%1$d new copy is ready to review</item>
+        <item quantity="other">%1$d new copies are ready to review</item>
+    </plurals>
 </resources>

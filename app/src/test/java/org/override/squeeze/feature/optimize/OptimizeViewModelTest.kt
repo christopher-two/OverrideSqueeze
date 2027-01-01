@@ -4,6 +4,8 @@ package org.override.squeeze.feature.optimize.presentation
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -16,7 +18,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.override.squeeze.FakeSqueezeRepository
 import org.override.squeeze.MainDispatcherRule
+import org.override.squeeze.feature.optimize.domain.ImageOptimizationRepository
+import org.override.squeeze.feature.optimize.domain.model.ImageOptimizationBatch
 import org.override.squeeze.feature.optimize.domain.model.OptimizationResult
+import org.override.squeeze.feature.optimize.domain.model.OptimizedImage
+import org.override.squeeze.feature.optimize.domain.usecase.ObserveLatestImageBatch
+import org.override.squeeze.feature.optimize.domain.usecase.OptimizeImages
 import org.override.squeeze.feature.optimize.domain.usecase.RunOptimization
 
 class OptimizeViewModelTest {
@@ -106,6 +113,52 @@ class OptimizeViewModelTest {
         viewModel.onIntent(OptimizeIntent.ViewResultClicked)
 
         assertEquals(OptimizeEffect.NavigateToResult, effect.await())
+    }
+
+    @Test
+    fun selectedImagesAreOptimizedAndExposedInState() = runTest {
+        val batch = ImageOptimizationBatch(
+            completedAt = 1L,
+            images = listOf(
+                OptimizedImage(
+                    originalName = "photo.jpg",
+                    originalUri = "content://input/1",
+                    optimizedUri = "file:///output/1.webp",
+                    originalBytes = 2_097_152L,
+                    optimizedBytes = 1_048_576L,
+                    originalWidth = 1920,
+                    originalHeight = 1080,
+                    optimizedWidth = 1920,
+                    optimizedHeight = 1080,
+                    removedMetadata = listOf("EXIF"),
+                ),
+            ),
+        )
+        var receivedUris: List<String> = emptyList()
+        val imageRepository = object : ImageOptimizationRepository {
+            override suspend fun optimize(uris: List<String>): ImageOptimizationBatch {
+                receivedUris = uris
+                return batch
+            }
+
+            override fun observeLatestBatch(): Flow<ImageOptimizationBatch?> = MutableStateFlow(null)
+        }
+        val viewModel = OptimizeViewModel(
+            runOptimization = RunOptimization(FakeSqueezeRepository(), FakeSqueezeRepository()),
+            optimizeImages = OptimizeImages(imageRepository),
+            observeLatestImageBatch = ObserveLatestImageBatch(imageRepository),
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
+
+        viewModel.onIntent(OptimizeIntent.ImagesSelected(listOf("content://input/1")))
+        advanceUntilIdle()
+
+        assertEquals(listOf("content://input/1"), receivedUris)
+        assertFalse(viewModel.uiState.value.isOptimizing)
+        assertTrue(viewModel.uiState.value.showResultSheet)
+        assertEquals(batch, viewModel.uiState.value.latestBatch)
+        assertEquals(1, viewModel.uiState.value.result?.filesOptimized)
+        assertEquals(1, viewModel.uiState.value.result?.spaceRecoveredMb)
     }
 
     @Test

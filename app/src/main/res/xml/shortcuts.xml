@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="optimize"
+        android:shortcutLongLabel="@string/shortcut_optimize_long"
+        android:shortcutShortLabel="@string/shortcut_optimize_short">
+        <intent
+            android:action="org.override.squeeze.action.SHORTCUT"
+            android:targetClass="org.override.squeeze.MainActivity"
+            android:targetPackage="org.override.squeeze">
+            <extra
+                android:name="shortcut_destination"
+                android:value="optimize" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="result"
+        android:shortcutLongLabel="@string/shortcut_result_long"
+        android:shortcutShortLabel="@string/shortcut_result_short">
+        <intent
+            android:action="org.override.squeeze.action.SHORTCUT"
+            android:targetClass="org.override.squeeze.MainActivity"
+            android:targetPackage="org.override.squeeze">
+            <extra
+                android:name="shortcut_destination"
+                android:value="result" />
+        </intent>
+    </shortcut>
+</shortcuts>

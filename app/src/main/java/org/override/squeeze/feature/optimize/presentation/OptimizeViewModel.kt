@@ -62,12 +62,15 @@ class OptimizeViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isOptimizing = true, errorMessage = null, hasError = false) }
             try {
+                val startedAt = System.currentTimeMillis()
                 val batch = withContext(ioDispatcher) { imageOptimizer(uris) }
+                val durationSeconds = ((System.currentTimeMillis() - startedAt) / 1_000L).toInt()
                 val savedMb = (batch.totalBytesSaved / BYTES_PER_MB).toInt()
                 _uiState.update {
                     it.copy(
                         isOptimizing = false,
-                        result = OptimizationResult(batch.images.size, savedMb, 0),
+                        result = OptimizationResult(batch.images.size, savedMb, durationSeconds),
+                        latestBatch = batch,
                         showResultSheet = true,
                     )
                 }
